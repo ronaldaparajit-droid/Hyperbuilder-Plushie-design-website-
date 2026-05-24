@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperbuilder — Plushies & Blind Boxes</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Custom plushies and mystery blind boxes from Hyperbuilder. Collect what you'd save in a fire — handcrafted, worldwide shipping." />
+  <meta property="og:title" content="Hyperbuilder — Plushies & Blind Boxes" />
+  <meta property="og:description" content="Custom plushies and mystery blind boxes. Built for collectors, gifted for keeps." />
+  <meta property="og:image" content="./photo_2026-05-14_16-05-09.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./logo.jpg" type="image/jpeg" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            green: { DEFAULT: '#4A7C3F', light: '#F2F7F2', dark: '#2D5E28' },
+            ink: '#111111',
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+    .tab-active { background: white; color: #111111; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .field-error { border-color: #ef4444 !important; }
+    .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem; display: none; }
+    .error-msg.visible { display: block; }
+  </style>
+</head>
+<body class="font-sans bg-white text-ink antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav class="sticky top-0 z-50 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-[72px]">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="./logo.jpg" alt="Hyperbuilder logo" class="w-9 h-9 rounded-lg object-cover" />
+        <span class="font-display text-xl font-bold text-ink">Hyperbuilder</span>
+      </a>
+      <!-- Desktop nav links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#" class="text-sm text-gray-500 hover:text-ink transition-colors">Home</a>
+        <a href="#gallery" class="text-sm text-gray-500 hover:text-ink transition-colors">Gallery</a>
+        <a href="#how-it-works" class="text-sm text-gray-500 hover:text-ink transition-colors">How It Works</a>
+        <a href="#contact" class="text-sm text-gray-500 hover:text-ink transition-colors">Contact</a>
+        <a href="https://hyperbuilder-3.myshopify.com" target="_blank" class="text-sm text-gray-500 hover:text-ink transition-colors">Main Store</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- CTA -->
+        <a href="#contact" class="bg-[#4A7C3F] text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-[#2D5E28] transition-colors">
+          Order Now
+        </a>
+        <!-- Hamburger (mobile only) -->
+        <button id="menu-toggle" class="md:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 rounded-lg hover:bg-gray-100 transition-colors" aria-label="Open menu">
+          <span class="block w-5 h-0.5 bg-ink transition-all" id="bar1"></span>
+          <span class="block w-5 h-0.5 bg-ink transition-all" id="bar2"></span>
+          <span class="block w-5 h-0.5 bg-ink transition-all" id="bar3"></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-6 py-4 flex flex-col gap-4">
+      <a href="#" class="text-sm text-gray-600 hover:text-ink transition-colors py-1">Home</a>
+      <a href="#gallery" class="text-sm text-gray-600 hover:text-ink transition-colors py-1">Gallery</a>
+      <a href="#how-it-works" class="text-sm text-gray-600 hover:text-ink transition-colors py-1">How It Works</a>
+      <a href="#contact" class="text-sm text-gray-600 hover:text-ink transition-colors py-1">Contact</a>
+      <a href="https://hyperbuilder-3.myshopify.com" target="_blank" class="text-sm text-gray-600 hover:text-ink transition-colors py-1">Main Store ↗</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <section class="bg-white pt-20 pb-16 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center">
+
+      <!-- Badge -->
+      <div class="inline-flex items-center gap-2 bg-[#F2F7F2] text-[#4A7C3F] text-xs font-semibold px-4 py-2 rounded-full mb-8">
+        🔥 New from Hyperbuilder — Plushies &amp; Blind Boxes
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-display text-6xl lg:text-8xl font-bold leading-tight tracking-tight mb-6">
+        Collect What<br class="hidden lg:block" /> You'd Save
+        <span class="text-[#4A7C3F]"> in a Fire.</span>
+      </h1>
+
+      <!-- Subtext -->
+      <p class="text-gray-500 text-lg max-w-2xl leading-relaxed mb-10">
+        Custom plushies and mystery blind boxes, crafted to the same standard as your favourite Hyperbuilder drop.
+        Built for collectors, gifted for keeps.
+      </p>
+
+      <!-- CTAs -->
+      <div class="flex flex-col sm:flex-row gap-4 mb-14">
+        <a href="#contact" class="bg-[#4A7C3F] text-white font-semibold text-base px-8 py-4 rounded-full hover:bg-[#2D5E28] transition-colors shadow-lg shadow-[#4A7C3F]/25">
+          Shop the Drop
+        </a>
+        <a href="#gallery" class="bg-white text-ink font-semibold text-base px-8 py-4 rounded-full border-2 border-gray-200 hover:border-gray-400 transition-colors">
+          View All Designs
+        </a>
+      </div>
+
+      <!-- Trust stats -->
+      <div class="flex flex-col sm:flex-row gap-10 mb-16">
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold text-ink">500+</p>
+          <p class="text-sm text-gray-400 mt-0.5">Happy Customers</p>
+        </div>
+        <div class="hidden sm:block w-px bg-gray-100"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold text-ink">100%</p>
+          <p class="text-sm text-gray-400 mt-0.5">Handcrafted</p>
+        </div>
+        <div class="hidden sm:block w-px bg-gray-100"></div>
+        <div class="text-center">
+          <p class="font-display text-3xl font-bold text-ink">Free</p>
+          <p class="text-sm text-gray-400 mt-0.5">Worldwide Shipping</p>
+        </div>
+      </div>
+
+      <!-- Plushie preview cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 w-full">
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2025-09-11_18-57-33.jpg" alt="Bunny Bliss plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Bunny Bliss</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2025-10-06_21-38-34.jpg" alt="Forest Fern plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Forest Fern</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2025-10-06_23-16-56.jpg" alt="Lavender Bear plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Lavender Bear</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2026-02-04_16-00-05.jpg" alt="Sky Panda plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Sky Panda</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2026-03-05_10-58-41.jpg" alt="Peach Fox plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Peach Fox</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col items-center gap-3 card-hover">
+          <div class="w-24 h-24 rounded-full overflow-hidden">
+            <img src="./photo_2026-03-10_16-16-57.jpg" alt="Mint Dragon plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <p class="font-display text-sm font-bold text-ink">Mint Dragon</p>
+          <span class="text-xs text-[#4A7C3F] bg-[#F2F7F2] px-3 py-0.5 rounded-full">Custom</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       HOW IT WORKS
+  ═══════════════════════════════════════════ -->
+  <section id="how-it-works" class="bg-[#F2F7F2] py-20 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-14">
+        <p class="text-xs font-semibold text-[#4A7C3F] tracking-widest uppercase mb-3">How It Works</p>
+        <h2 class="font-display text-5xl font-bold text-ink mb-4">From Idea to Your Doorstep</h2>
+        <p class="text-gray-500 text-base max-w-md mx-auto leading-relaxed">
+          Getting your custom plushie or blind box is simple — just four steps.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-xl bg-[#4A7C3F]/10 flex items-center justify-center text-2xl">✏️</div>
+            <span class="font-display text-5xl font-bold text-gray-100">01</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink mb-2">Choose Your Design</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Browse our base styles or start from scratch. Pick a shape, theme, and vibe that matches your vision.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-xl bg-[#4A7C3F]/10 flex items-center justify-center text-2xl">🎨</div>
+            <span class="font-display text-5xl font-bold text-gray-100">02</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink mb-2">Customize It</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Pick colors, facial expressions, accessories, and fabric types. Tell us every detail that makes it yours.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-xl bg-[#4A7C3F]/10 flex items-center justify-center text-2xl">🧸</div>
+            <span class="font-display text-5xl font-bold text-gray-100">03</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink mb-2">We Craft It</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Our artisans hand-stitch and stuff each plushie with premium materials. Quality checked before it ships.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 shadow-sm card-hover">
+          <div class="flex justify-between items-start mb-6">
+            <div class="w-12 h-12 rounded-xl bg-[#4A7C3F]/10 flex items-center justify-center text-2xl">📦</div>
+            <span class="font-display text-5xl font-bold text-gray-100">04</span>
+          </div>
+          <h3 class="font-display text-lg font-bold text-ink mb-2">It Ships to You</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">Packed with care and shipped worldwide. Blind boxes come mystery-sealed for the full unboxing experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PRODUCT GALLERY
+  ═══════════════════════════════════════════ -->
+  <section id="gallery" class="bg-white py-20 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-10">
+        <p class="text-xs font-semibold text-[#4A7C3F] tracking-widest uppercase mb-3">Our Collection</p>
+        <h2 class="font-display text-5xl font-bold text-ink mb-4">Plushies &amp; Blind Boxes</h2>
+        <p class="text-gray-500 text-base max-w-md mx-auto leading-relaxed">
+          Every piece is unique. Order as-is or customize to match your imagination.
+        </p>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex justify-center mb-10">
+        <div class="inline-flex bg-gray-100 rounded-full p-1 gap-1 text-sm font-medium" id="gallery-tabs">
+          <button class="tab-active px-5 py-2 rounded-full transition-all" data-tab="all">All</button>
+          <button class="text-gray-500 px-5 py-2 rounded-full hover:text-ink transition-all" data-tab="plushies">Plushies</button>
+          <button class="text-gray-500 px-5 py-2 rounded-full hover:text-ink transition-all" data-tab="blind-boxes">Blind Boxes</button>
+          <button class="text-gray-500 px-5 py-2 rounded-full hover:text-ink transition-all" data-tab="limited">Limited Edition</button>
+        </div>
+      </div>
+
+      <!-- Product grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="product-grid">
+
+        <!-- Product 1 — Bunny Bliss -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="plushies">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-03-20_11-16-43.jpg" alt="Bunny Bliss custom plushie" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-[#4A7C3F] text-white text-xs font-semibold px-3 py-1 rounded-full">Bestseller</span>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Custom Plushie</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$34.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Bunny Bliss</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 2 — Cosmic Bear Box -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="blind-boxes">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-04-21_18-13-30.jpg" alt="Cosmic Bear Box blind box" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-[#333333] text-white text-xs font-semibold px-3 py-1 rounded-full">Mystery</span>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Blind Box</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$19.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Cosmic Bear Box</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 3 — Forest Fern Frog -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="plushies">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-04-21_18-13-35.jpg" alt="Forest Fern Frog plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Custom Plushie</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$38.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Forest Fern Frog</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 4 — Sakura Fox -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="limited">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-04-21_18-13-39.jpg" alt="Sakura Fox limited edition plushie" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Limited</span>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Limited Edition</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$49.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Sakura Fox</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 5 — Thunder Panda -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="plushies">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-04-21_18-13-41.jpg" alt="Thunder Panda plushie" class="w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Custom Plushie</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$34.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Thunder Panda</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 6 — Mystery Batch Vol.3 -->
+        <div class="product-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm card-hover" data-category="blind-boxes">
+          <div class="relative h-52 overflow-hidden">
+            <img src="./photo_2026-05-13_15-12-25 (6).jpg" alt="Mystery Batch Vol.3 blind box" class="w-full h-full object-cover" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs font-semibold px-3 py-1 rounded-full">New</span>
+          </div>
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs text-gray-400">Blind Box</span>
+              <span class="font-display text-lg font-bold text-[#4A7C3F]">$24.99</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-ink mb-4">Mystery Batch Vol.3</h3>
+            <a href="#contact" class="block w-full text-center bg-[#4A7C3F]/10 text-[#4A7C3F] text-sm font-semibold py-2.5 rounded-lg hover:bg-[#4A7C3F] hover:text-white transition-colors">
+              Customize &amp; Order
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT / ORDER FORM
+  ═══════════════════════════════════════════ -->
+  <section id="contact" class="bg-[#F2F7F2] py-20 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <!-- Left: info -->
+      <div>
+        <p class="text-xs font-semibold text-[#4A7C3F] tracking-widest uppercase mb-4">Place an Order</p>
+        <h2 class="font-display text-4xl lg:text-5xl font-bold text-ink leading-tight mb-6">
+          Let's Build Something<br />Magical Together
+        </h2>
+        <p class="text-gray-500 text-base leading-relaxed mb-10">
+          Tell us about your dream plushie or blind box. We'll get back to you within 24 hours with a custom quote and timeline.
+        </p>
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#4A7C3F]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">📧</div>
+            <div>
+              <p class="text-xs text-gray-400">Email</p>
+              <p class="text-sm font-semibold text-ink">hello@hyperbuilder.co</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#4A7C3F]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">💬</div>
+            <div>
+              <p class="text-xs text-gray-400">Response Time</p>
+              <p class="text-sm font-semibold text-ink">Within 24 hours</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 bg-[#4A7C3F]/10 rounded-xl flex items-center justify-center text-lg flex-shrink-0">🌍</div>
+            <div>
+              <p class="text-xs text-gray-400">Ships to</p>
+              <p class="text-sm font-semibold text-ink">Worldwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: form -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm">
+        <h3 class="font-display text-2xl font-bold text-ink mb-6">Custom Order Request</h3>
+
+        <!-- Success state (hidden until submitted) -->
+        <div id="form-success" class="hidden flex flex-col items-center text-center py-8 gap-4">
+          <div class="text-5xl">🎉</div>
+          <h4 class="font-display text-xl font-bold text-ink">Order Request Sent!</h4>
+          <p class="text-gray-500 text-sm leading-relaxed">We'll send you a free custom quote within 24 hours. Keep an eye on your inbox!</p>
+          <button onclick="resetForm()" class="mt-2 text-sm text-[#4A7C3F] font-semibold underline underline-offset-2">Submit another request</button>
+        </div>
+
+        <form id="order-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="flex flex-col gap-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="name" class="text-xs font-semibold text-ink">Your Name <span class="text-red-500">*</span></label>
+              <input id="name" name="name" type="text" placeholder="e.g. Alex Johnson" required
+                class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-[#4A7C3F] transition-colors" />
+              <span class="error-msg" id="name-error">Please enter your name.</span>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="text-xs font-semibold text-ink">Email Address <span class="text-red-500">*</span></label>
+              <input id="email" name="email" type="email" placeholder="e.g. alex@email.com" required
+                class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-[#4A7C3F] transition-colors" />
+              <span class="error-msg" id="email-error">Please enter a valid email.</span>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="phone" class="text-xs font-semibold text-ink">Phone (optional)</label>
+            <input id="phone" name="phone" type="tel" placeholder="e.g. +1 555 0100"
+              class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-[#4A7C3F] transition-colors" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="type" class="text-xs font-semibold text-ink">Plushie Type <span class="text-red-500">*</span></label>
+            <select id="type" name="type" required
+              class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink focus:outline-none focus:border-[#4A7C3F] transition-colors appearance-none cursor-pointer">
+              <option value="" disabled selected>Select type…</option>
+              <option value="Custom Plushie">Custom Plushie</option>
+              <option value="Blind Box">Blind Box</option>
+              <option value="Both">Both</option>
+              <option value="Bulk Order">Bulk Order</option>
+            </select>
+            <span class="error-msg" id="type-error">Please select a type.</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="quantity" class="text-xs font-semibold text-ink">Quantity</label>
+            <input id="quantity" name="quantity" type="text" placeholder="e.g. 1 piece, 10 pieces, bulk order"
+              class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-[#4A7C3F] transition-colors" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="message" class="text-xs font-semibold text-ink">Describe Your Dream Plushie <span class="text-red-500">*</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="e.g. I want a chubby bear with a tiny sword, in pastel blue and white…" required
+              class="bg-white border border-gray-200 rounded-lg px-4 py-3 text-sm text-ink placeholder-gray-300 focus:outline-none focus:border-[#4A7C3F] transition-colors resize-none"></textarea>
+            <span class="error-msg" id="message-error">Please describe your plushie.</span>
+          </div>
+          <button type="submit" id="submit-btn"
+            class="w-full bg-[#4A7C3F] text-white font-semibold py-4 rounded-full hover:bg-[#2D5E28] transition-colors shadow-lg shadow-[#4A7C3F]/25 disabled:opacity-60 disabled:cursor-not-allowed">
+            Send My Order Request →
+          </button>
+          <p class="text-xs text-gray-400 text-center">No commitment — we'll send a free quote first.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="bg-[#111111] text-white py-16 px-6 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <img src="./logo.jpg" alt="Hyperbuilder logo" class="w-8 h-8 rounded-md object-cover" />
+            <span class="font-display text-lg font-bold">Hyperbuilder</span>
+          </div>
+          <p class="text-sm text-gray-400 leading-relaxed mb-5">
+            Custom plushies &amp; blind boxes crafted with love. Your imagination, our hands.
+          </p>
+          <div class="flex gap-2">
+            <a href="#" class="text-xs text-gray-400 border border-gray-700 px-3 py-1.5 rounded-full hover:border-gray-500 transition-colors">Instagram</a>
+            <a href="#" class="text-xs text-gray-400 border border-gray-700 px-3 py-1.5 rounded-full hover:border-gray-500 transition-colors">TikTok</a>
+            <a href="https://twitter.com" target="_blank" class="text-xs text-gray-400 border border-gray-700 px-3 py-1.5 rounded-full hover:border-gray-500 transition-colors">Twitter</a>
+          </div>
+        </div>
+        <!-- Shop -->
+        <div>
+          <h4 class="text-xs font-semibold text-white tracking-widest uppercase mb-4">Shop</h4>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#gallery" class="text-sm text-gray-400 hover:text-white transition-colors">Custom Plushies</a></li>
+            <li><a href="#gallery" class="text-sm text-gray-400 hover:text-white transition-colors">Blind Boxes</a></li>
+            <li><a href="#gallery" class="text-sm text-gray-400 hover:text-white transition-colors">Limited Edition</a></li>
+            <li><a href="#contact" class="text-sm text-gray-400 hover:text-white transition-colors">Bulk Orders</a></li>
+          </ul>
+        </div>
+        <!-- Company -->
+        <div>
+          <h4 class="text-xs font-semibold text-white tracking-widest uppercase mb-4">Company</h4>
+          <ul class="flex flex-col gap-3">
+            <li><a href="https://hyperbuilder-3.myshopify.com" target="_blank" class="text-sm text-gray-400 hover:text-white transition-colors">Main Store</a></li>
+            <li><a href="#how-it-works" class="text-sm text-gray-400 hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">About Us</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Press</a></li>
+          </ul>
+        </div>
+        <!-- Support -->
+        <div>
+          <h4 class="text-xs font-semibold text-white tracking-widest uppercase mb-4">Support</h4>
+          <ul class="flex flex-col gap-3">
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Shipping Policy</a></li>
+            <li><a href="#" class="text-sm text-gray-400 hover:text-white transition-colors">Returns</a></li>
+            <li><a href="#contact" class="text-sm text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <p class="text-xs text-gray-500">© 2025 Hyperbuilder Plushies &amp; Blind Boxes. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Terms of Service</a>
+          <a href="#" class="text-xs text-gray-500 hover:text-white transition-colors">Cookie Settings</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════ -->
+  <script>
+    // ── Mobile nav toggle ──────────────────────
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      bar1.style.transform = open ? 'translateY(8px) rotate(45deg)' : '';
+      bar2.style.opacity   = open ? '0' : '1';
+      bar3.style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+    });
+
+    // Close mobile menu when any link inside it is clicked
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        bar1.style.transform = bar3.style.transform = '';
+        bar2.style.opacity = '1';
+      });
+    });
+
+    // ── Gallery tab filtering ──────────────────
+    const tabs = document.querySelectorAll('#gallery-tabs button');
+    const cards = document.querySelectorAll('.product-card');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.dataset.tab;
+
+        // Update tab styles
+        tabs.forEach(t => {
+          t.classList.remove('tab-active', 'text-ink');
+          t.classList.add('text-gray-500');
+        });
+        tab.classList.add('tab-active', 'text-ink');
+        tab.classList.remove('text-gray-500');
+
+        // Filter cards with a fade
+        cards.forEach(card => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+          if (match) {
+            card.style.display = '';
+            requestAnimationFrame(() => { card.style.opacity = '1'; card.style.transform = ''; });
+          } else {
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.97)';
+            setTimeout(() => { if (!match) card.style.display = 'none'; }, 200);
+          }
+        });
+      });
+    });
+
+    // ── Order form validation + Formspree ──────
+    const form = document.getElementById('order-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const successPanel = document.getElementById('form-success');
+
+    function showError(fieldId, errorId, show) {
+      const field = document.getElementById(fieldId);
+      const msg   = document.getElementById(errorId);
+      if (show) {
+        field.classList.add('field-error');
+        msg.classList.add('visible');
+      } else {
+        field.classList.remove('field-error');
+        msg.classList.remove('visible');
+      }
+    }
+
+    function validateForm() {
+      let valid = true;
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const type    = document.getElementById('type').value;
+      const message = document.getElementById('message').value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      showError('name',    'name-error',    !name);
+      showError('email',   'email-error',   !email || !emailRe.test(email));
+      showError('type',    'type-error',    !type);
+      showError('message', 'message-error', !message);
+
+      if (!name || !email || !emailRe.test(email) || !type || !message) valid = false;
+      return valid;
+    }
+
+    // Clear error on input
+    ['name', 'email', 'type', 'message'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        document.getElementById(id).classList.remove('field-error');
+        document.getElementById(id + '-error').classList.remove('visible');
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateForm()) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          successPanel.classList.remove('hidden');
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send My Order Request →';
+          alert('Something went wrong. Please email us directly at hello@hyperbuilder.co');
+        }
+      } catch {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send My Order Request →';
+        alert('Network error. Please email us directly at hello@hyperbuilder.co');
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      form.style.display = '';
+      successPanel.classList.add('hidden');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send My Order Request →';
+    }
+  </script>
+
+</body>
+</html>
